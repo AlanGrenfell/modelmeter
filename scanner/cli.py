@@ -16,21 +16,21 @@ from scanner.suggestions import build_suggestions
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        prog="aicost",
+        prog="modelmeter",
         description="Detect Anthropic/Claude usage and estimate cost.",
         epilog=(
             "Examples:\n"
             "  Local scan:\n"
-            "    aicost scan local /path/to/repo\n"
+            "    modelmeter scan local /path/to/repo\n"
             "\n"
             "  Local scan (JSON output):\n"
-            "    aicost scan local /path/to/repo --format json\n"
+            "    modelmeter scan local /path/to/repo --format json\n"
             "\n"
             "  Remote scan (GitHub):\n"
-            "    aicost scan github owner/repo --github-token $GITHUB_TOKEN\n"
+            "    modelmeter scan github owner/repo --github-token $GITHUB_TOKEN\n"
             "\n"
             "  Use pricing overrides:\n"
-            "    aicost --config configs/default_rates.yml scan local /path/to/repo"
+            "    modelmeter --config configs/default_rates.yml scan local /path/to/repo"
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
@@ -47,9 +47,9 @@ def parse_args() -> argparse.Namespace:
         description="Scan repositories for Anthropic usage and estimated cost.",
         epilog=(
             "Examples:\n"
-            "  aicost scan local /path/to/repo\n"
-            "  aicost scan local /path/to/repo --exclude docs --exclude examples/generated\n"
-            "  aicost scan github owner/repo --github-token $GITHUB_TOKEN"
+            "  modelmeter scan local /path/to/repo\n"
+            "  modelmeter scan local /path/to/repo --exclude docs --exclude examples/generated\n"
+            "  modelmeter scan github owner/repo --github-token $GITHUB_TOKEN"
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )

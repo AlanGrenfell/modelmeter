@@ -21,6 +21,28 @@ def test_detect_ignores_non_invocation_mentions():
     assert calls == []
 
 
+def test_detect_ignores_comment_and_doc_lines_with_invocation_text():
+    text = """
+    # response = client.messages.create(model='claude-3-opus')
+    // response = client.messages.create({ model: 'claude-3-opus' })
+    * response = client.messages.create({ model: 'claude-3-opus' })
+    "response = client.messages.create(model='claude-3-opus')"
+    """
+    calls = detect_anthropic_calls("service.py", text)
+    assert calls == []
+
+
+def test_detect_keeps_real_invocation_when_mixed_with_comment_noise():
+    text = """
+    # response = client.messages.create(model='claude-3-opus')
+    response = client.messages.create(model='claude-3-opus', max_tokens=512)
+    """
+    calls = detect_anthropic_calls("service.py", text)
+    assert len(calls) == 1
+    assert calls[0].model == "claude-3-opus"
+    assert calls[0].max_tokens == 512
+
+
 def test_cost_higher_for_large_max_tokens():
     small = DetectedCall(
         file_path="a.py",

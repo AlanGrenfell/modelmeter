@@ -22,19 +22,19 @@ pip install -e .
 Scan a local repo:
 
 ```bash
-aicost scan local /path/to/repo
+modelmeter scan local /path/to/repo
 ```
 
 Scan a GitHub repo:
 
 ```bash
-aicost scan github owner/repo --github-token "$GITHUB_TOKEN"
+modelmeter scan github owner/repo --github-token "$GITHUB_TOKEN"
 ```
 
 Use JSON output:
 
 ```bash
-aicost scan local /path/to/repo --format json
+modelmeter scan local /path/to/repo --format json
 ```
 
 ## Notes

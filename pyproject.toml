@@ -10,7 +10,7 @@ dependencies = [
 ]
 
 [project.scripts]
-aicost = "scanner.cli:main"
+modelmeter = "scanner.cli:main"
 
 [build-system]
 requires = ["setuptools>=68", "wheel"]

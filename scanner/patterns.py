@@ -13,6 +13,24 @@ MAX_TOKENS_RE = re.compile(r"max_tokens\s*[:=]\s*(\d+)", re.IGNORECASE)
 SUPPORTED_EXTENSIONS = {".py", ".js", ".ts", ".tsx", ".jsx"}
 
 
+def _is_non_runtime_line(line: str) -> bool:
+    stripped = line.strip()
+    if not stripped:
+        return True
+
+    non_runtime_prefixes = ("#", "//", "/*", "*/", "*")
+    if stripped.startswith(non_runtime_prefixes):
+        return True
+
+    # Skip likely docstring/documentation examples.
+    if stripped.startswith(('"""', "'''")):
+        return True
+    if stripped.startswith(("\"", "'")) and stripped.endswith(("\"", "'")):
+        return True
+
+    return False
+
+
 def detect_anthropic_calls(file_path: str, text: str) -> list[DetectedCall]:
     calls: list[DetectedCall] = []
     path = Path(file_path)
@@ -24,7 +42,7 @@ def detect_anthropic_calls(file_path: str, text: str) -> list[DetectedCall]:
 
     for raw_line in text.splitlines():
         line = raw_line.strip()
-        if not line:
+        if _is_non_runtime_line(line):
             continue
         if not INVOCATION_RE.search(line):
             continue

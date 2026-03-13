@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import base64
 import os
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
@@ -34,6 +35,19 @@ IGNORED_PATH_PARTS = {
     ".eggs",
     "htmlcov",
     "coverage",
+    "doc",
+    "docs",
+    "example",
+    "examples",
+    "cookbook",
+    "tutorial",
+    "tutorials",
+    "sample",
+    "samples",
+    "benchmark",
+    "benchmarks",
+    "site",
+    ".next",
     "test",
     "tests",
     "testing",
@@ -45,11 +59,24 @@ IGNORED_FILE_NAMES = {
     ".DS_Store",
 }
 
+IGNORED_FILE_PATTERNS = (
+    re.compile(r".+\.min\.js$", re.IGNORECASE),
+    re.compile(r".+\.bundle\.js$", re.IGNORECASE),
+    re.compile(r".+\.chunk\.js$", re.IGNORECASE),
+    re.compile(r"^[a-f0-9]{12,}\.js$", re.IGNORECASE),
+)
+
+
+def _should_ignore_file_name(file_name: str) -> bool:
+    if file_name in IGNORED_FILE_NAMES:
+        return True
+    return any(pattern.match(file_name) for pattern in IGNORED_FILE_PATTERNS)
+
 
 def _should_ignore_parts(parts: tuple[str, ...]) -> bool:
     if any(part in IGNORED_PATH_PARTS for part in parts):
         return True
-    return bool(parts and parts[-1] in IGNORED_FILE_NAMES)
+    return bool(parts and _should_ignore_file_name(parts[-1]))
 
 
 def _normalize_path_parts(path: str) -> tuple[str, ...]:
